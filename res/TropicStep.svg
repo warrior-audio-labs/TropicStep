@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="380" viewBox="0 0 300 380">
+  <rect width="300" height="380" fill="#1f2a24"/>
+  <rect x="4" y="4" width="292" height="372" rx="4" fill="none" stroke="#8aa08f" stroke-width="1"/>
+  <text x="10" y="20" fill="#f2f2f2" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Tropic Step</text>
+  <text x="100" y="20" fill="#c8d8cc" font-family="Arial, sans-serif" font-size="7">Warrior Audio Labs</text>
+
+  <text x="8" y="26" fill="#d7e6db" font-family="Arial, sans-serif" font-size="6">Transport</text>
+  <text x="8" y="52" fill="#d7e6db" font-family="Arial, sans-serif" font-size="6">Pattern</text>
+  <text x="8" y="104" fill="#d7e6db" font-family="Arial, sans-serif" font-size="6">Variation</text>
+  <text x="8" y="130" fill="#d7e6db" font-family="Arial, sans-serif" font-size="6">Step editor</text>
+  <text x="150" y="182" fill="#d7e6db" font-family="Arial, sans-serif" font-size="6" text-anchor="middle">Steps 1-16 (selected bar)</text>
+  <text x="8" y="214" fill="#d7e6db" font-family="Arial, sans-serif" font-size="6">Parts 1-8: Mute Solo Accent Prob AccCV ProbCV Out</text>
+</svg>

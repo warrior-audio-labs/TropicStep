@@ -1,0 +1,27 @@
+{
+  "slug": "TropicStep",
+  "name": "Tropic Step",
+  "version": "2.0.0",
+  "license": "GPL-3.0-or-later",
+  "brand": "Warrior Audio Labs",
+  "author": "Warrior Audio Labs",
+  "authorEmail": "",
+  "authorUrl": "https://github.com/warrior-audio-labs",
+  "pluginUrl": "https://github.com/warrior-audio-labs/TropicStep",
+  "manualUrl": "https://github.com/warrior-audio-labs/TropicStep",
+  "sourceUrl": "https://github.com/warrior-audio-labs/TropicStep",
+  "donateUrl": "",
+  "changelogUrl": "",
+  "modules": [
+    {
+      "slug": "TropicStep",
+      "name": "Tropic Step",
+      "description": "Accessible 8-part Latin/African/Caribbean-inspired rhythm sequencer with pattern variation, mute/solo, accent, and probability for RackAccess.",
+      "tags": [
+        "Sequencer",
+        "Clock generator",
+        "Drum"
+      ]
+    }
+  ]
+}
