@@ -1,6 +1,6 @@
 # Tropic Step
 
-This is Tropic Step A VCV rack plug-in dedicated to bringing African and Caribbean rhythms to drums in VCV rack. For a long while now I had wanted a sequencer that I could use to make African and Caribbean drum rhythms.When VCV Rack became accessible to blind users, I had the idea to make it, and so I did.. It is completely accessible and compatible with Rack access and should be 100% usable by blind users who are using screen readers. It was vibe coded with AI, open code specifically. I am not a software developer and I do not claim to be. And if you are a developer and feel that you can make meaningful improvements to this plugin, then feel free to submit your contributions.
+This is Tropic Step A VCV rack plug-in dedicated to bringing African and Caribbean rhythms to drums in VCV rack. For a long while now I had wanted a sequencer that I could use to make African and Caribbean drum rhythms. When VCV Rack became accessible to blind users, I had the idea to make it, and so I did. It is completely accessible and compatible with Rack access and should be 100% usable by blind users who are using screen readers. It was vibe coded with AI, open code specifically. I am not a software developer and I do not claim to be. And if you are a developer and feel that you can make meaningful improvements to this plugin, then feel free to submit your contributions.
 
 An accessible 8-part Latin/African/Caribbean-inspired rhythm sequencer for VCV
 Rack, built RackAccess-first in the focused-cell editing pattern: eight parts,
