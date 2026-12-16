@@ -472,6 +472,37 @@ struct TropicStep : Module {
 			"x---------------x---------------x---------------x-x-------------"
 		});
 
+		add(1, "Cumbia Clasica", {
+			"--x---x---x---x---x---x---x---x---x---x---x---x---x---x---x-x-x-",
+			"----x-------x-------x-------x-------x-------x-------x-------x-xx",
+			"x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-",
+			"x--x--x---x--x--x--x--x---x--x--x--x--x---x--x--x--x--x---x--x--",
+			"x-------x---x---x-------x---x---x-------x---x---x-------x---x---",
+			"-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x",
+			"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"x-------x-------x-------x-------x-------x-------x-------x-----x-"
+		});
+		add(1, "Cumbia Sabanera", {
+			"--x---x---x---x---x---x---x---x---x---x---x---x---x---x---x--x--",
+			"----x---x---x-------x---x---x-------x---x---x-------x---x---x---",
+			"x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-",
+			"x--x--x---x--x--x--x--x---x--x--x--x--x---x--x--x--x--x---x--x--",
+			"------------x---------------x---------------x-------x---x---x-x-",
+			"-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x",
+			"x-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xx",
+			"x-----x-x-----x-x-----x-x-----x-x-----x-x-----x-x-----x-x---x-x-"
+		});
+		add(1, "Cumbia Sonidera", {
+			"--x---x---x---x---x---x---x---x---x---x---x---x---x---x---x-x---",
+			"x---x---x---x---x---x---x---x---x---x---x---x---x---x---x---x-xx",
+			"x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-",
+			"x--x-x-x--x-x---x--x-x-x--x-x---x--x-x-x--x-x---x--x-x-x--x-x---",
+			"--x---x---x---xx--x---x---x---xx--x---x---x---xx--x---x---x---xx",
+			"-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x",
+			"x-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xxx-xx",
+			"x---x---x---x---x---x---x---x---x---x---x---x---x---x---x---x---"
+		});
+
 		// Bank 2: Afro/Caribbean dance
 		add(2, "Reggaeton", {
 			"x---x---x---x---x---x---x---x---x---x---x---x---x---xx-----x---x",
