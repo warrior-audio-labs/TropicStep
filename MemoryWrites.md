@@ -31,3 +31,8 @@
 - Pattern selector now speaks pattern names (PatternNameQuantity reading bank pattern names, clamped to the audible pattern; underlying 0-15 param unchanged). Renames (display strings only): Selected step enabled/ghost, Pattern advance (next pattern) trigger input; BPM gained its unit. Bar step buttons announce `Part N bar N step N` dynamically.
 - Panel positions unchanged (new right column already tabs top-to-bottom; main-grid rows interleave visually as before — accepted, tab order is the RackAccess authority). Compiles clean. Not packaged/installed in this pass.
 - v2.1.0 (2026-12-16, owner request): added Cumbia Clasica, Cumbia Sabanera, Cumbia Sonidera pattern sets to Latin bank. Built, packaged, installed hash-verified + test-build copy. Not published to GitHub (no go-ahead requested).
+- PUBLISHED 2026-12-16 (owner request): GitHub TropicStep v2.1.0 (4 assets). Live-machine copy hash-verified earlier.
+
+## 2026-12-17 v2.1.1 (owner go-ahead: build/install/test/live/publish + Battlestation)
+- Same custom-pattern overwrite risk as Tropic Raine: applyEditorToCustom/applyStepButtonsToCustom could treat unsynced load/reset state as edits and copy preset into custom. Fixed with editorSynced() guard, sync-only when unsynced, lastEditBar tracking, and onReset tracking clear + resync. No param ID/format/pattern changes.
+- v2.1.1 mac-arm64 SHA256 270c833f8196d7a067f9d371bfca5bb53559f3dd898d9a82a6466625d6726b84. Clean-installed hash-verified, copied to test-builds and live machine. Published to GitHub and included in Battlestation refresh.

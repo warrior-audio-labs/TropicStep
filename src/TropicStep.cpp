@@ -657,6 +657,10 @@ struct TropicStep : Module {
 		suppressStepButtonApply = false;
 	}
 
+	bool editorSynced() const {
+		return lastBank != -1 && lastPattern != -1 && lastEditPart != -1 && lastEditStep != -1 && lastEditBar != -1 && lastEditEnabled != -1 && lastEditGhost != -1;
+	}
+
 	void syncEditorFromCustom() {
 		int p = editPartIndex();
 		int s = editStepIndex();
@@ -670,6 +674,7 @@ struct TropicStep : Module {
 		params[EDIT_STEP_GHOST_PARAM].setValue(gh ? 1.f : 0.f);
 		lastEditPart = p;
 		lastEditStep = s;
+		lastEditBar = s / 16;
 		lastEditEnabled = en;
 		lastEditGhost = gh;
 		lastBank = bank;
@@ -715,6 +720,10 @@ struct TropicStep : Module {
 
 	void applyStepButtonsToCustom() {
 		if (suppressStepButtonApply) return;
+		if (!editorSynced()) {
+			syncEditorFromCustom();
+			return;
+		}
 		if (isPatternLocked()) {
 			// Re-sync only if a button was actually moved while locked.
 			int p = editPartIndex();
@@ -741,6 +750,7 @@ struct TropicStep : Module {
 			int v = (int)std::round(params[STEP_BUTTON_PARAM + i].getValue());
 			v = clamp(v, 0, 2);
 			if (v == lastStepButtons[i]) continue;
+			// Only treat as a real edit when synced (guard above).
 			int bank = bankIndex();
 			int pat = patternIndex(bank);
 			saveUndoPatternSnapshot();
@@ -782,6 +792,10 @@ struct TropicStep : Module {
 		int bar = editBarIndex();
 		int bank = bankIndex();
 		int pat = patternIndex(bank);
+		if (!editorSynced()) {
+			syncEditorFromCustom();
+			return;
+		}
 		if (bank != lastBank || pat != lastPattern) {
 			syncEditorFromCustom();
 			return;
@@ -1372,6 +1386,26 @@ struct TropicStep : Module {
 		prevShiftBars = 4;
 		heldLength = computeEffectiveLength();
 		heldSwing = computeEffectiveSwing();
+		// Force a clean editor resync so reset/default param values are never
+		// interpreted as a user edit that could overwrite the custom pattern.
+		lastEditPart = -1;
+		lastEditStep = -1;
+		lastEditEnabled = -1;
+		lastEditGhost = -1;
+		lastEditBar = -1;
+		lastVarPart = -1;
+		lastVarAmount = -1.f;
+		lastBank = -1;
+		lastPattern = -1;
+		lastDivPart = -1;
+		lastRatPart = -1;
+		lastDivValue = -1;
+		lastRatValue = -1;
+		for (int i = 0; i < 16; i++) lastStepButtons[i] = 0;
+		suppressStepButtonApply = false;
+		syncEditorFromCustom();
+		syncVariationFromPart();
+		syncDivRatchetFromPart();
 	}
 
 	void onRandomize(const Module::RandomizeEvent& e) override {
