@@ -101,7 +101,9 @@ struct TropicStep : Module {
 
 	// Current editable/custom working patterns per bank slot (we keep custom bank editable)
 	std::array<PartPattern, PARTS> customPattern{};
+	std::string customSourceName = "Fresh custom pattern";
 	std::array<PartPattern, PARTS> undoPatternSnapshot{};
+	std::string undoSourceName = "Fresh custom pattern";
 	bool hasUndoPatternSnapshot = false;
 	std::array<PartPattern, PARTS> barClipboard{};
 	bool hasBarClipboard = false;
@@ -621,6 +623,7 @@ struct TropicStep : Module {
 	}
 	void saveUndoPatternSnapshot() {
 		undoPatternSnapshot = customPattern;
+		undoSourceName = customSourceName;
 		hasUndoPatternSnapshot = true;
 	}
 
@@ -628,6 +631,7 @@ struct TropicStep : Module {
 		if (isPatternLocked()) return false;
 		if (!hasUndoPatternSnapshot) return false;
 		customPattern = undoPatternSnapshot;
+		customSourceName = undoSourceName;
 		params[PATTERN_BANK_PARAM].setValue(3.f);
 		params[PATTERN_PARAM].setValue(0.f);
 		hasUndoPatternSnapshot = false; // one-level undo
@@ -755,6 +759,7 @@ struct TropicStep : Module {
 			int pat = patternIndex(bank);
 			saveUndoPatternSnapshot();
 			if (bank != 3) {
+				customSourceName = sourceLabelForBankPattern(bank, pat);
 				for (int part = 0; part < PARTS; part++) {
 					for (int step = 0; step < MAX_STEPS; step++) {
 						customPattern[part].step[step] = getBaseStep(bank, pat, part, step);
@@ -837,6 +842,7 @@ struct TropicStep : Module {
 			saveUndoPatternSnapshot();
 			if (bank != 3) {
 				// Copy current preset into custom first so editing doesn't wipe the rest.
+				customSourceName = sourceLabelForBankPattern(bank, pat);
 				for (int part = 0; part < PARTS; part++) {
 					for (int step = 0; step < MAX_STEPS; step++) {
 						customPattern[part].step[step] = getBaseStep(bank, pat, part, step);
@@ -889,6 +895,26 @@ struct TropicStep : Module {
 
 	bool isPatternLocked() {
 		return params[PATTERN_LOCK_PARAM].getValue() > 0.5f;
+	}
+
+	std::string bankName(int bank) const {
+		static const char* names[BANKS] = {"Afro-Caribbean", "Latin", "African-Caribbean", "Custom"};
+		int b = clamp(bank, 0, BANKS - 1);
+		return names[b];
+	}
+
+	std::string patternName(int bank, int pat) const {
+		int b = clamp(bank, 0, BANKS - 1);
+		if (banks[b].empty()) return "Pattern 1";
+		int p = clamp(pat, 0, (int)banks[b].size() - 1);
+		if (banks[b][p].name.empty()) return string::f("Pattern %d", p + 1);
+		return banks[b][p].name;
+	}
+
+	std::string sourceLabelForBankPattern(int bank, int pat) const {
+		int b = clamp(bank, 0, BANKS - 1);
+		if (b == 3) return "Fresh custom pattern";
+		return "Derived from " + bankName(b) + " — " + patternName(b, pat);
 	}
 
 	int rawBankIndex() {
@@ -1270,6 +1296,7 @@ struct TropicStep : Module {
 			json_array_append_new(ghostJ, row);
 		}
 		json_object_set_new(rootJ, "customPatternGhost", ghostJ);
+		json_object_set_new(rootJ, "customSourceName", json_string(customSourceName.c_str()));
 		json_t* varJ = json_array();
 		for (int i = 0; i < PARTS; i++) json_array_append_new(varJ, json_real(partVariation[i]));
 		json_object_set_new(rootJ, "partVariation", varJ);
@@ -1293,6 +1320,9 @@ struct TropicStep : Module {
 		if (!rootJ) return;
 		json_t* r = json_object_get(rootJ, "running");
 		if (r) running = json_boolean_value(r);
+		json_t* csn = json_object_get(rootJ, "customSourceName");
+		if (csn && json_is_string(csn)) customSourceName = json_string_value(csn);
+		else customSourceName = "Fresh custom pattern";
 		json_t* cs = json_object_get(rootJ, "currentStep");
 		if (cs) currentStep = clamp((int)json_integer_value(cs), 0, MAX_STEPS - 1);
 		json_t* customJ = json_object_get(rootJ, "customPattern");
@@ -1386,6 +1416,7 @@ struct TropicStep : Module {
 		prevShiftBars = 4;
 		heldLength = computeEffectiveLength();
 		heldSwing = computeEffectiveSwing();
+		customSourceName = "Fresh custom pattern";
 		// Force a clean editor resync so reset/default param values are never
 		// interpreted as a user edit that could overwrite the custom pattern.
 		lastEditPart = -1;
@@ -1415,6 +1446,25 @@ struct TropicStep : Module {
 		if (isPatternLocked())
 			return;
 		Module::onRandomize(e);
+	}
+};
+
+struct TropicStepSourceDisplay : TransparentWidget {
+	TropicStep* module = nullptr;
+	TropicStepSourceDisplay() {
+		box.size = Vec(280.f, 14.f);
+	}
+	void drawLayer(const DrawArgs& args, int layer) override {
+		if (layer != 1) return;
+		std::string text = "Source: Fresh custom pattern";
+		if (module) text = "Source: " + module->customSourceName;
+		if (text.size() > 56) text = text.substr(0, 53) + "...";
+		std::shared_ptr<window::Font> font = APP->window ? APP->window->loadFont(asset::system("res/fonts/ShareTechMono-Regular.ttf")) : nullptr;
+		if (font) nvgFontFaceId(args.vg, font->handle);
+		nvgFontSize(args.vg, 9.f);
+		nvgFillColor(args.vg, nvgRGBA(0x22, 0x22, 0x22, 0xff));
+		nvgTextAlign(args.vg, NVG_ALIGN_LEFT | NVG_ALIGN_MIDDLE);
+		nvgText(args.vg, 0.f, box.size.y * 0.5f, text.c_str(), NULL);
 	}
 };
 
@@ -1494,11 +1544,16 @@ struct TropicStepWidget : ModuleWidget {
 			addInput(createInputCentered<PJ301MPort>(Vec(215.f, y), module, TropicStep::PROBABILITY_CV_INPUT + i));
 			addOutput(createOutputCentered<PJ301MPort>(Vec(252.f, y), module, TropicStep::PART_OUTPUT + i));
 		}
+		TropicStepSourceDisplay* sourceDisplay = createWidget<TropicStepSourceDisplay>(Vec(10.f, 366.f));
+		sourceDisplay->module = module;
+		addChild(sourceDisplay);
 	}
 
 	void appendContextMenu(Menu* menu) override {
 		TropicStep* m = dynamic_cast<TropicStep*>(module);
 		if (!m) return;
+		menu->addChild(new MenuSeparator);
+		menu->addChild(createMenuLabel("Custom pattern source: " + m->customSourceName));
 		menu->addChild(new MenuSeparator);
 		menu->addChild(createMenuItem("Undo last pattern edit (one level)", "", [=]() {
 			m->restoreUndoPatternSnapshot();
@@ -1521,6 +1576,7 @@ struct TropicStepWidget : ModuleWidget {
 			m->saveUndoPatternSnapshot();
 			int bank = m->bankIndex();
 			int pat = m->patternIndex(bank);
+			m->customSourceName = m->sourceLabelForBankPattern(bank, pat);
 			for (int part = 0; part < TropicStep::PARTS; part++) {
 				for (int step = 0; step < TropicStep::MAX_STEPS; step++) {
 					m->customPattern[part].step[step] = m->getBaseStep(bank, pat, part, step);
